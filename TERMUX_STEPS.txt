@@ -1,0 +1,19 @@
+1) فك الضغط عن المشروع داخل Download
+2) افتح Termux ثم نفذ:
+
+termux-setup-storage
+pkg update -y && pkg upgrade -y
+pkg install git gh -y
+cd ~/storage/downloads/callrecorder_pro
+git init
+git branch -M main
+git add .
+git commit -m "Initial call recorder project"
+gh auth login
+
+after login:
+
+gh repo create CallRecorderPro --public --source=. --remote=origin --push
+
+3) افتح GitHub > المستودع > Actions > Build Android APK
+4) بعد النجاح افتح Artifacts وحمّل APK
